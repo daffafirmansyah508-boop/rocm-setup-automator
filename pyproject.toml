@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "rocm-setup-automator"
+version = "0.1.0"
+description = "One-command AMD GPU ROCm environment setup for AI/ML workloads"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Daffa Firmansyah"},
+]
+keywords = ["rocm", "amd", "gpu", "ai", "ml", "pytorch", "setup"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Hardware",
+    "Topic :: System :: Installation/Setup",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/daffafirmansyah508-boop/rocm-setup-automator"
+Repository = "https://github.com/daffafirmansyah508-boop/rocm-setup-automator"
+Issues = "https://github.com/daffafirmansyah508-boop/rocm-setup-automator/issues"
+
+[project.scripts]
+rocm-setup = "rocm_setup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rocm_setup*"]

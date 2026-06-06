@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCm Setup Automator — One-command AMD GPU setup</title>
+    <meta name="description" content="Automatically detect AMD GPUs, install ROCm, configure Docker, and set up PyTorch in a single command.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b35, #f7c948);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(255,107,53,0.3); }
+        .btn-primary { background: linear-gradient(135deg, #ff6b35, #f7c948); color: #000; }
+        .btn-secondary { background: #1e1e1e; color: #e0e0e0; border: 1px solid #333; }
+
+        /* Code block */
+        .code-section { padding: 40px 0; }
+        .code-block {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 24px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+        }
+        .code-block .prompt { color: #ff6b35; }
+        .code-block .cmd { color: #f7c948; }
+        .code-block .comment { color: #666; }
+
+        /* Features */
+        .features { padding: 60px 0; }
+        .features h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #f7c948;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .feature-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 24px;
+            transition: border-color 0.2s;
+        }
+        .feature-card:hover { border-color: #ff6b35; }
+        .feature-card h3 { color: #ff6b35; margin-bottom: 8px; font-size: 1.1rem; }
+        .feature-card p { color: #888; font-size: 0.95rem; }
+
+        /* Supported */
+        .supported { padding: 60px 0; }
+        .supported h2 { font-size: 2rem; text-align: center; margin-bottom: 48px; color: #f7c948; }
+        .supported-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+        }
+        .supported-group h4 { color: #ff6b35; margin-bottom: 12px; }
+        .supported-group ul { list-style: none; }
+        .supported-group li { color: #888; padding: 4px 0; }
+        .supported-group li::before { content: "→ "; color: #f7c948; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #222;
+            margin-top: 60px;
+        }
+        .footer p { color: #666; font-size: 0.9rem; }
+        .footer a { color: #ff6b35; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="container">
+            <h1>ROCm Setup Automator</h1>
+            <p>One-command AMD GPU environment setup for AI/ML workloads. Detect, install, configure, validate.</p>
+            <div class="hero-buttons">
+                <a href="https://github.com/daffafirmansyah508-boop/rocm-setup-automator" class="btn btn-primary">View on GitHub</a>
+                <a href="https://github.com/daffafirmansyah508-boop/rocm-setup-automator/archive/refs/heads/main.zip" class="btn btn-secondary">Download</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="code-section">
+        <div class="container">
+            <div class="code-block">
+                <span class="comment"># Clone and install</span><br>
+                <span class="prompt">$</span> <span class="cmd">git clone https://github.com/daffafirmansyah508-boop/rocm-setup-automator.git</span><br>
+                <span class="prompt">$</span> <span class="cmd">cd rocm-setup-automator && pip install -e .</span><br><br>
+                <span class="comment"># Full setup (detect → install → docker → pytorch → validate)</span><br>
+                <span class="prompt">$</span> <span class="cmd">sudo rocm-setup full</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="container">
+            <h2>What It Does</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>GPU Detection</h3>
+                    <p>Auto-detect AMD GPUs via lspci, rocm-smi, amd-smi. Identifies architecture (gfx942, gfx90a, gfx1100) and recommends ROCm version.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>ROCm Installation</h3>
+                    <p>Installs ROCm drivers, HIP SDK, and dev tools. Configures kernel modules, device permissions, and user groups automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Docker Setup</h3>
+                    <p>Configures Docker with ROCm GPU runtime. Sets up device passthrough for /dev/kfd and /dev/dri. Tests with official ROCm images.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>PyTorch ROCm</h3>
+                    <p>Installs PyTorch with ROCm support (auto-selects best version). Includes torchvision, torchaudio, transformers, and common ML packages.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Validation</h3>
+                    <p>9-point environment check: ROCm install, kernel modules, device files, rocm-smi, HIP runtime, PyTorch, GPU memory, compute test.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Cloud Detection</h3>
+                    <p>Detects cloud provider (DO, AWS, GCP, Lambda, Vast.ai, RunPod, OCI). Recommends GPU instance types and pricing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="supported">
+        <div class="container">
+            <h2>Supported</h2>
+            <div class="supported-grid">
+                <div class="supported-group">
+                    <h4>AMD GPUs</h4>
+                    <ul>
+                        <li>MI300X / MI300A</li>
+                        <li>MI250X / MI250</li>
+                        <li>MI210 / MI100</li>
+                        <li>RX 7900 XTX/XT</li>
+                        <li>RX 6900/6800/6700</li>
+                    </ul>
+                </div>
+                <div class="supported-group">
+                    <h4>Cloud Providers</h4>
+                    <ul>
+                        <li>DigitalOcean</li>
+                        <li>AWS / GCP</li>
+                        <li>Lambda Labs</li>
+                        <li>Vast.ai / RunPod</li>
+                        <li>Oracle Cloud</li>
+                    </ul>
+                </div>
+                <div class="supported-group">
+                    <h4>Operating Systems</h4>
+                    <ul>
+                        <li>Ubuntu 24.04 / 22.04</li>
+                        <li>Debian 12</li>
+                        <li>RHEL 9 / 8</li>
+                        <li>CentOS 9</li>
+                    </ul>
+                </div>
+                <div class="supported-group">
+                    <h4>CLI Commands</h4>
+                    <ul>
+                        <li>rocm-setup detect</li>
+                        <li>rocm-setup install</li>
+                        <li>rocm-setup docker</li>
+                        <li>rocm-setup pytorch</li>
+                        <li>rocm-setup validate</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p>MIT License · Built by <a href="https://github.com/daffafirmansyah508-boop">daffafirmansyah508-boop</a></p>
+        </div>
+    </div>
+</body>
+</html>
